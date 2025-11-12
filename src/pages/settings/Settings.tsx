@@ -37,13 +37,6 @@ export const Settings: React.FC = () => {
 
   return (
     <div className="w-full max-w-xl mx-auto px-4 py-10 fade-in">
-      <h1
-        className="text-2xl font-bold mb-6"
-        style={{ color: "var(--color-text-primary)" }}
-      >
-        Configuración
-      </h1>
-
       {/* Card de Perfil */}
       <Card variant="surface1" padding="lg" className="space-y-6 mb-6">
         <h2

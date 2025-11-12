@@ -21,16 +21,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({ products }) => {
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h2
-            className="text-2xl font-bold"
-            style={{ color: "var(--color-text-primary)" }}
-          >
-            Productos
-          </h2>
-          <p
-            className="text-sm mt-1"
-            style={{ color: "var(--color-text-muted)" }}
-          >
+          <p className="text-md" style={{ color: "var(--color-text-muted)" }}>
             {products.length} productos en total
           </p>
         </div>
@@ -40,7 +31,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({ products }) => {
           size="md"
           className="flex items-center justify-center"
         >
-          + Agregar producto
+          + Añadir producto
         </Button>
       </div>
 

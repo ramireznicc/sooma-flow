@@ -6,6 +6,7 @@ interface CardProps {
   className?: string;
   variant?: "surface1" | "surface2" | "surface3";
   padding?: "sm" | "md" | "lg" | "xl";
+  style?: React.CSSProperties;
   onClick?: () => void;
 }
 

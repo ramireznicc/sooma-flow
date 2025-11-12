@@ -2,7 +2,6 @@
 import React from "react";
 import { StatCard } from "@/components/ui/StatCard";
 import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 import { Package, TrendingUp, AlertTriangle, Activity } from "lucide-react";
 import {
   LineChart,
@@ -27,18 +26,6 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-6 space-y-8 fade-in">
-      <div className="flex items-center justify-between">
-        <h1
-          className="text-2xl font-bold"
-          style={{ color: "var(--color-text-primary)" }}
-        >
-          Panel de Control
-        </h1>
-        <Button size="sm" variant="primary">
-          Actualizar datos
-        </Button>
-      </div>
-
       {/* Estadísticas rápidas */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
