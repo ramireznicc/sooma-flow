@@ -20,6 +20,7 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
+        momo: ["Momo Trust Display", "Ubuntu", "sans-serif"],
       },
       borderRadius: {
         sm: "var(--radius-sm)",
