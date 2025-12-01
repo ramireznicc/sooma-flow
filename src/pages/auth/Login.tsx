@@ -1,5 +1,5 @@
 // src/pages/auth/Login.tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@components/ui/Input";
 import { Button } from "@components/ui/Button";
@@ -7,6 +7,7 @@ import { Checkbox } from "@components/ui/Checkbox";
 import { Card } from "@components/ui/Card";
 import { Logo } from "@components/ui/Logo";
 import { LogIn } from "lucide-react";
+import { validateUser } from "@/auth/users";
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -14,16 +15,61 @@ export const Login: React.FC = () => {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  // Cargar credenciales guardadas al montar el componente
+  useEffect(() => {
+    const savedRememberMe = localStorage.getItem("rememberMe");
+    if (savedRememberMe === "true") {
+      const savedEmail = localStorage.getItem("savedEmail");
+      const savedPassword = localStorage.getItem("savedPassword");
+
+      if (savedEmail) setEmail(savedEmail);
+      if (savedPassword) setPassword(savedPassword);
+      setRememberMe(true);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError("");
 
     setTimeout(() => {
-      setIsLoading(false);
-      console.log("Login attempt:", { email, password, rememberMe });
-      navigate("/dashboard");
-    }, 1500);
+      const user = validateUser(email, password);
+
+      if (user) {
+        // Usuario autorizado - guardar datos en localStorage
+        localStorage.setItem("userName", user.name);
+        localStorage.setItem("userRole", user.role);
+        localStorage.setItem("userEmail", user.email);
+        localStorage.setItem("isAuthenticated", "true");
+
+        // Manejar "Recordarme"
+        if (rememberMe) {
+          localStorage.setItem("rememberMe", "true");
+          localStorage.setItem("savedEmail", email);
+          localStorage.setItem("savedPassword", password);
+        } else {
+          // Si no está activado, limpiar credenciales guardadas
+          localStorage.removeItem("rememberMe");
+          localStorage.removeItem("savedEmail");
+          localStorage.removeItem("savedPassword");
+        }
+
+        console.log("Login exitoso:", user.name);
+
+        // Disparar evento personalizado para que UserProvider se actualice
+        window.dispatchEvent(new Event("userDataUpdated"));
+
+        setIsLoading(false);
+        navigate("/dashboard");
+      } else {
+        // Credenciales incorrectas
+        setError("Usuario no autorizado o contraseña incorrecta");
+        setIsLoading(false);
+      }
+    }, 1000);
   };
 
   return (
@@ -90,6 +136,12 @@ export const Login: React.FC = () => {
               <LogIn className="mr-2 h-4 w-4" />
               Entrar
             </Button>
+
+            {error && (
+              <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 text-sm text-center animate-fade-in">
+                {error}
+              </div>
+            )}
           </form>
 
           {/* Footer */}

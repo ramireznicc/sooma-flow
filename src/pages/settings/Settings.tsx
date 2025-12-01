@@ -1,28 +1,29 @@
 // src/pages/settings/Settings.tsx
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { User, Sun, Moon } from "lucide-react";
+import { User, Sun, Moon, LogOut } from "lucide-react";
 import { useUser } from "@/hooks/useUser";
+import { useTheme } from "@/hooks/useTheme";
 
 export const Settings: React.FC = () => {
-  const { name: userName, role: userRole, updateUser } = useUser();
+  const navigate = useNavigate();
+  const { name: userName, role: userRole, updateUser, logout } = useUser();
+  const { theme, setTheme } = useTheme();
 
   const [name, setName] = useState(userName);
   const [role, setRole] = useState(userRole);
   const [isEditing, setIsEditing] = useState(false);
 
-  // Estado del tema
-  const [isDark, setIsDark] = useState(
-    () => localStorage.getItem("theme") === "dark"
-  );
+  const isDark = theme === "dark";
 
-  // Efecto para cambiar el tema
+  // Sincronizar el estado local cuando cambien los datos del usuario
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+    setName(userName);
+    setRole(userRole);
+  }, [userName, userRole]);
 
   const handleSave = () => {
     updateUser(name, role);
@@ -33,6 +34,11 @@ export const Settings: React.FC = () => {
     setName(userName);
     setRole(userRole);
     setIsEditing(false);
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
   };
 
   return (
@@ -106,6 +112,18 @@ export const Settings: React.FC = () => {
             </>
           )}
         </div>
+
+        {/* Botón de Cerrar Sesión */}
+        <div className="pt-4 border-t border-[var(--color-border)]">
+          <Button
+            variant="ghost"
+            onClick={handleLogout}
+            className="w-full flex items-center justify-center text-red-500 hover:text-red-600 hover:bg-red-500/10"
+          >
+            <LogOut className="mr-2 h-4 w-4" />
+            Cerrar sesión
+          </Button>
+        </div>
       </Card>
 
       {/* Card de Apariencia */}
@@ -134,7 +152,7 @@ export const Settings: React.FC = () => {
             <Button
               variant={!isDark ? "primary" : "ghost"}
               size="icon"
-              onClick={() => setIsDark(false)}
+              onClick={() => setTheme("light")}
               className="transition-all duration-200"
               title="Modo claro"
             >
@@ -143,7 +161,7 @@ export const Settings: React.FC = () => {
             <Button
               variant={isDark ? "primary" : "ghost"}
               size="icon"
-              onClick={() => setIsDark(true)}
+              onClick={() => setTheme("dark")}
               className="transition-all duration-200"
               title="Modo oscuro"
             >

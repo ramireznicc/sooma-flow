@@ -5,6 +5,14 @@
     <link rel="icon" href="/logo-small.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sooma Flow</title>
+    <!-- Script para aplicar el tema antes de que React se monte (evita flash) -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light';
+        document.documentElement.classList.add(theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
